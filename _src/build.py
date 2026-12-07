@@ -8,6 +8,10 @@ Each page file starts with a comment block of settings, then the page body:
     description: One sentence for search results.
     nav: about
     -->
+
+A page that should stay out of search results and the sitemap (the jury sheet) adds:
+
+    index: no
     ...body html...
 
 Run:  python3 _src/build.py   (writes the finished .html files to the site root)
@@ -28,6 +32,7 @@ import rudiments_render  # noqa: E402
 import scales_render  # noqa: E402
 import modes_render  # noqa: E402
 import polyrhythm_render  # noqa: E402
+import jury_render  # noqa: E402
 import jam  # noqa: E402
 import paint  # noqa: E402
 
@@ -496,7 +501,7 @@ LAYOUT = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title_full}</title>
   <meta name="description" content="{description}">
-  <link rel="canonical" href="{canonical}">
+  <link rel="canonical" href="{canonical}">{robots}
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title_full}">
   <meta property="og:description" content="{description}">
@@ -609,6 +614,7 @@ FOOTER_SOCIAL = footer_social()
 
 def build():
     written = []
+    built = 0
     events = upcoming_events()
     write_ics(events)
     if GOATCOUNTER_CODE:
@@ -651,6 +657,10 @@ def build():
             .replace("{{mode_tonics}}", modes_render.tonic_buttons() if "{{mode_tonics}}" in body else "")
             .replace("{{mode_rows}}", modes_render.mode_rows() if "{{mode_rows}}" in body else "")
             .replace("{{polyrhythm_levels}}", polyrhythm_render.levels() if "{{polyrhythm_levels}}" in body else "")
+            .replace("{{jury_scale}}", jury_render.scale() if "{{jury_scale}}" in body else "")
+            .replace("{{jury_areas}}", jury_render.areas() if "{{jury_areas}}" in body else "")
+            .replace("{{jury_cats}}", jury_render.cats() if "{{jury_cats}}" in body else "")
+            .replace("{{jury_data}}", jury_render.data_script() if "{{jury_data}}" in body else "")
         )
         body = re.sub(r"\{\{video:([\w-]{11})\}\}", lambda m: video_figure(m.group(1)), body)
         body = re.sub(r"\{\{img:([\w-]+)(?:\|(\w+))?\}\}",
@@ -668,6 +678,7 @@ def build():
             title_full=html.escape(title_full),
             description=html.escape(meta["description"]),
             canonical=page_url,
+            robots='\n  <meta name="robots" content="noindex">' if meta.get("index") == "no" else "",
             prefix=prefix,
             nav=nav_html(meta.get("nav", ""), prefix),
             body=body.rstrip(),
@@ -681,7 +692,8 @@ def build():
         if "—" in out:
             raise SystemExit(f"Em dash found in {path.name}; replace it before publishing.")
         (ROOT / f"{slug}.html").write_text(out, encoding="utf-8")
-        if slug != "404":
+        built += 1
+        if slug != "404" and meta.get("index") != "no":
             written.append(page_url)
     sitemap = "\n".join(f"  <url><loc>{u}</loc></url>" for u in written)
     (ROOT / "sitemap.xml").write_text(
@@ -690,7 +702,7 @@ def build():
         f"{sitemap}\n</urlset>\n",
         encoding="utf-8",
     )
-    print(f"Built {len(written) + 1} pages.")
+    print(f"Built {built} pages.")
 
 
 if __name__ == "__main__":
