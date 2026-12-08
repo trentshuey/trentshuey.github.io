@@ -41,16 +41,19 @@ index: no
 
         <section class="jury-card jury-sum" aria-labelledby="jury-sum-h">
           <h2 id="jury-sum-h">Department assessment summary</h2>
-          <p class="jury-hint">UG LG3 and MUS LG2. Every criterion reports to the department category printed beneath it. Each value is that category's average, on the 4-point scale, across the instruments checked.</p>
+          <p class="jury-hint">UG LG3 and MUS LG2. Every criterion reports to the department category printed beneath it. Each value is that category's average, on the 4-point scale, across the instruments checked. The suggested grade comes from the overall average: {{jury_grade_key}}.</p>
           <div class="jury-cats">
 {{jury_cats}}
           </div>
-          <div class="jury-overall"><span class="jury-ol">Overall average</span><output id="a-overall"></output><span class="jury-of">of 4</span></div>
+          <div class="jury-overall"><span class="jury-ol">Overall average</span><output id="a-overall"></output><span class="jury-of">of 4</span><span class="jury-sg">Suggested grade <output id="a-grade"></output></span></div>
         </section>
 
         <section class="jury-card jury-close" aria-label="Comments, grade and signature">
           <label class="jury-fld jury-wide"><span>General comments</span><textarea id="f-general" rows="5"></textarea></label>
-          <label class="jury-fld"><span>Jury grade</span><input id="f-grade" type="text" autocomplete="off" maxlength="6"></label>
+          <div class="jury-gradecell">
+            <label class="jury-fld"><span>Jury grade</span><input id="f-grade" type="text" autocomplete="off" maxlength="6"></label>
+            <button type="button" class="jury-usegrade" id="btn-usegrade" hidden></button>
+          </div>
           <label class="jury-fld"><span>Juror signature (type your name)</span><input id="f-signature" type="text" autocomplete="off"></label>
         </section>
       </div>

@@ -39,7 +39,22 @@
   function avg(keys) {
     var n = 0, t = 0;
     keys.forEach(function (k) { var v = S.scores[k]; if (v >= 1 && v <= 4) { t += v; n++; } });
-    return n ? t / n : null;
+    return n ? Math.round(t * 10 / n) / 10 : null;   // one decimal; a half rounds up, the same as the spreadsheet
+  }
+  /** The suggested letter for an average, from the cut points in jury.json. */
+  function gradeFor(v) {
+    if (v == null) return '';
+    var tenths = Math.round(v * 10);
+    for (var i = 0; i < R.grades.length; i++) if (tenths >= Math.round(R.grades[i].min * 10)) return R.grades[i].letter;
+    return '';
+  }
+  function gradeKey() {
+    var parts = [], top = 4;
+    R.grades.forEach(function (g, i) {
+      parts.push(i === R.grades.length - 1 ? g.letter + ' below ' + (top + 0.1).toFixed(1) : g.letter + ' ' + g.min.toFixed(1) + ' to ' + top.toFixed(1));
+      top = Math.round(g.min * 10 - 1) / 10;
+    });
+    return parts.join(', ');
   }
   function fmt(v) { return v == null ? '' : v.toFixed(1); }
   function areaKeys(a) { return a.criteria.map(function (c) { return a.id + '_' + c.cat; }); }
@@ -57,6 +72,7 @@
       if (on && n < a.criteria.length) out.gaps.push(a.name);
     });
     R.categories.forEach(function (c) { out.cats[c.id] = avg(catKeys(c.id)); });
+    out.grade = gradeFor(out.overall);
     return out;
   }
   function dateText() {
@@ -103,6 +119,10 @@
       $('m-' + c.id).style.width = (v ? v / 4 * 100 : 0) + '%';
     });
     $('a-overall').textContent = sm.overall == null ? '0.0' : fmt(sm.overall);
+    $('a-grade').textContent = sm.grade;
+    var use = $('btn-usegrade');
+    use.hidden = !sm.grade || S.grade.trim().toUpperCase() === sm.grade;
+    use.textContent = sm.grade ? 'Use the suggested grade: ' + sm.grade : '';
     var included = sm.areas.filter(function (x) { return x.on; }).length;
     var t = $('tally');
     t.textContent = '';
@@ -127,7 +147,12 @@
 
   // ---------- events ----------
   [['f-student', 'student'], ['f-juror', 'juror'], ['f-date', 'date'], ['f-term', 'term'], ['f-general', 'general'], ['f-grade', 'grade'], ['f-signature', 'signature']].forEach(function (p) {
-    $(p[0]).addEventListener('input', function (e) { S[p[1]] = e.target.value; if (S.sent) paint(); persist(); });
+    $(p[0]).addEventListener('input', function (e) { S[p[1]] = e.target.value; if (S.sent || p[1] === 'grade') paint(); persist(); });
+  });
+  $('btn-usegrade').addEventListener('click', function () {
+    var g = summary().grade;
+    if (!g) return;
+    S.grade = g; $('f-grade').value = g; paint(); persist(); $('f-signature').focus();
   });
   R.areas.forEach(function (a) {
     $('rep-' + a.id).addEventListener('input', function (e) { S.rep[a.id] = e.target.value; if (S.sent) paint(); persist(); });
@@ -184,7 +209,7 @@
     L.push('');
     L.push('DEPARTMENT ASSESSMENT (UG LG3, MUS LG2)');
     L.push(R.categories.map(function (c) { return c.name + ' ' + (fmt(sm.cats[c.id]) || 'n/a'); }).join('   '));
-    L.push('Overall average: ' + (fmt(sm.overall) || 'n/a') + ' of 4');
+    L.push('Overall average: ' + (fmt(sm.overall) || 'n/a') + ' of 4' + (sm.grade ? '   Suggested grade: ' + sm.grade : ''));
     if (S.general.trim()) { L.push(''); L.push('General comments: ' + S.general.trim()); }
     L.push('');
     L.push('Jury grade: ' + S.grade + '   Signature: ' + S.signature);
@@ -338,7 +363,7 @@
       y += 11;
     });
 
-    need(74);
+    need(83);
     bar('Department Assessment Summary', 'UG LG3 · MUS LG2');
     var cw = CW / 6; y += 6;
     R.categories.forEach(function (c, i) { label(c.name, ML + 7 + i * cw, y + 6); text(fmt(sm.cats[c.id]) || 'n/a', ML + 7 + i * cw, y + 21, { bold: true, size: 12.5 }); });
@@ -346,16 +371,18 @@
     text(fmt(sm.overall) || 'n/a', ML + 7 + 5 * cw, y + 21, { bold: true, size: 12.5, color: NAVY });
     y += 28;
     text('Each value is the average, on the 4-point scale, of that category across the instruments performed.', ML + 7, y + 6, { size: 6.9, color: GRAY });
+    y += 9;
+    text('Suggested grade, from the overall average: ' + gradeKey() + '.', ML + 7, y + 6, { size: 6.9, color: GRAY });
     y += 12; hline(ML, PW - MR, y); y += 10;
 
     if (S.general.trim()) { need(26); label('General comments', ML, y + 6); y += 11; flow(S.general.trim(), ML, CW, 9, 11.8); y += 8; }
 
     need(44);
     y += 4; x = ML;
-    [['Jury grade', S.grade, 0.2, 15], ['Juror signature', S.signature, 0.5, 11], ['Date', dateText(), 0.3, 11]].forEach(function (c) {
+    [['Jury grade', S.grade, 0.17, 15], ['Suggested grade', sm.grade, 0.19, 15], ['Juror signature', S.signature, 0.38, 11], ['Date', dateText(), 0.26, 11]].forEach(function (c) {
       var w = CW * c[2];
       label(c[0], x, y + 5);
-      text(c[1] || '', x, y + 23, { bold: true, size: c[3], color: c[0] === 'Jury grade' ? NAVY : INK });
+      text(c[1] || '', x, y + 23, { bold: true, size: c[3], color: c[0] === 'Jury grade' ? NAVY : (c[0] === 'Suggested grade' ? GRAY : INK) });
       hline(x, x + w - 10, y + 28, [0.45, 0.47, 0.5], 0.7);
       x += w;
     });

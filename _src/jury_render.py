@@ -1,7 +1,7 @@
 """Draws the Percussion Jury Sheet form (pages/jury.html) from jury.json.
 
 jury.json holds the rubric: the 4-3-2-1 scale, the five department assessment
-categories, and the five instruments with their criteria. Change the wording there,
+categories, the cut points for the suggested letter grade, and the five instruments with their criteria. Change the wording there,
 rebuild, and the form, its saved PDF and the summary all follow. The spreadsheet
 script in Google Drive keeps its own copy of the instrument and criterion names,
 so a change to those names needs the same change there.
@@ -57,6 +57,19 @@ def areas():
         </article>'''
         )
     return "\n".join(out)
+
+
+def grade_key():
+    """The cut points in words: A 3.5 to 4.0, B 2.5 to 3.4, and so on."""
+    parts, top = [], 4.0
+    grades = DATA["grades"]
+    for i, g in enumerate(grades):
+        if i == len(grades) - 1:
+            parts.append(f'{g["letter"]} below {top + 0.1:.1f}')
+        else:
+            parts.append(f'{g["letter"]} {g["min"]:.1f} to {top:.1f}')
+        top = round(g["min"] - 0.1, 1)
+    return ", ".join(parts)
 
 
 def cats():

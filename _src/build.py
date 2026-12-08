@@ -661,6 +661,7 @@ def build():
             .replace("{{jury_areas}}", jury_render.areas() if "{{jury_areas}}" in body else "")
             .replace("{{jury_cats}}", jury_render.cats() if "{{jury_cats}}" in body else "")
             .replace("{{jury_data}}", jury_render.data_script() if "{{jury_data}}" in body else "")
+            .replace("{{jury_grade_key}}", jury_render.grade_key() if "{{jury_grade_key}}" in body else "")
         )
         body = re.sub(r"\{\{video:([\w-]{11})\}\}", lambda m: video_figure(m.group(1)), body)
         body = re.sub(r"\{\{img:([\w-]+)(?:\|(\w+))?\}\}",

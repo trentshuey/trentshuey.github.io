@@ -1940,7 +1940,12 @@ h2 { margin-bottom: 14px; }
 .jury-ol { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; flex: 1; }
 .jury-overall output { font-size: 1.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .jury-of { font-size: 0.88rem; color: var(--muted); }
-.jury-close { display: grid; grid-template-columns: 140px 1fr; gap: 12px; }
+.jury-sg { margin-left: 22px; padding-left: 22px; border-left: 1px solid var(--j-line); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; display: flex; align-items: baseline; gap: 10px; }
+.jury-sg output { color: var(--ultra); min-width: 1ch; }
+.jury-close { display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: start; }
+.jury-gradecell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.jury-usegrade { align-self: flex-start; font: inherit; font-size: 0.84rem; font-weight: 700; color: var(--ultra); background: none; border: 0; padding: 4px 0; text-decoration: underline; cursor: pointer; text-align: left; }
+.jury-usegrade[hidden] { display: none; }
 .jury-wide { grid-column: 1 / -1; }
 .jury-close #f-grade { font-weight: 800; font-size: 1.25rem; text-align: center; }
 .jury-actions { position: sticky; bottom: 0; z-index: 45; background: var(--white); border-top: 2px solid var(--ink); box-shadow: 0 -6px 18px rgba(10, 27, 51, 0.08); }
