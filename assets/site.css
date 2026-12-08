@@ -1987,3 +1987,52 @@ body:has(#jury) .to-top { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .jury-meter i { transition: none; } }
 @media print { .jury-actions, .jury-connect, .jury-private { display: none !important; } }
+
+/* ===== Skills Assessment Test Sheet (skills.html) =====
+   The faculty panel's grading form. It shares the jury sheet's cards, fields, bars and action
+   bar (.jury ...); these are the parts that differ. Unlisted. Behavior is in assets/skills.js. */
+.sk-h { cursor: default; }
+.sk-how { font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
+.sk-how b { color: var(--ink); }
+.sk-how kbd { font: inherit; font-weight: 700; font-size: 0.8rem; border: 1px solid var(--j-line); border-radius: 3px; padding: 0 5px; background: var(--j-field); color: var(--ink); }
+.sk-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+.sk-groups-sight, .sk-groups-rud { grid-template-columns: 1fr; }
+.sk-groups-rud .sk-group { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.sk-groups-rud .sk-gh { grid-column: 1 / -1; }
+.sk-gh { display: flex; align-items: center; gap: 10px; min-height: 40px; padding-bottom: 6px; border-bottom: 1px solid var(--j-line); }
+.sk-gh h3 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; }
+.sk-need { flex: 1; font-size: 0.82rem; color: var(--muted); }
+.sk-draw { flex: none; font: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1; color: var(--ultra); background: var(--white); border: 1.5px solid var(--ultra); border-radius: 99px; padding: 7px 13px; cursor: pointer; }
+.sk-draw:hover { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+.sk-draw[hidden] { display: none; }
+.sk-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--j-line); }
+.sk-row-sight { grid-template-columns: minmax(0, 1fr) auto; }
+.sk-n { font-weight: 800; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.sk-name { font-weight: 700; font-size: 1rem; }
+.sk-row select { width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink); background-color: var(--j-field); border: 1px solid var(--j-line); border-radius: 5px; padding: 8px 10px; min-height: 42px; }
+.sk-pf { display: grid; grid-template-columns: repeat(2, 64px); gap: 6px; }
+.sk-pf button { height: 42px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.98rem; line-height: 1; cursor: pointer; padding: 0; }
+.sk-pf button:hover { background: var(--yellow); }
+.sk-pf button[data-v="P"][aria-pressed="true"] { background: var(--ultra); border-color: var(--ultra); color: var(--white); }
+.sk-pf button[data-v="F"][aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+.sk-tots { display: grid; }
+.sk-tot { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--j-line); }
+.sk-tl { font-weight: 700; font-size: 0.98rem; }
+.sk-tr { font-size: 0.84rem; color: var(--muted); }
+.skills output { font-weight: 800; font-size: 1.05rem; text-align: right; }
+.skills output.pass { color: var(--ultra); }
+.skills output.fail { color: var(--red); }
+.skills output.open { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+.skills .jury-overall output { font-size: 1.9rem; }
+.skills .jury-overall output.open { font-size: 1rem; }
+body:has(#skills) .to-top { display: none; }
+@media (max-width: 760px) {
+  .sk-groups, .sk-groups-rud .sk-group { grid-template-columns: 1fr; }
+  .sk-tot { grid-template-columns: 1fr auto; }
+  .sk-tr { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 420px) {
+  .sk-pf { grid-template-columns: repeat(2, 54px); }
+  .sk-row { gap: 7px; }
+  .sk-need { display: none; }
+}

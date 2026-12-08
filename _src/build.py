@@ -9,7 +9,7 @@ Each page file starts with a comment block of settings, then the page body:
     nav: about
     -->
 
-A page that should stay out of search results and the sitemap (the jury sheet) adds:
+A page that should stay out of search results and the sitemap (the jury sheet, the skills test sheet) adds:
 
     index: no
     ...body html...
@@ -33,6 +33,7 @@ import scales_render  # noqa: E402
 import modes_render  # noqa: E402
 import polyrhythm_render  # noqa: E402
 import jury_render  # noqa: E402
+import skills_render  # noqa: E402
 import jam  # noqa: E402
 import paint  # noqa: E402
 
@@ -662,6 +663,9 @@ def build():
             .replace("{{jury_cats}}", jury_render.cats() if "{{jury_cats}}" in body else "")
             .replace("{{jury_data}}", jury_render.data_script() if "{{jury_data}}" in body else "")
             .replace("{{jury_grade_key}}", jury_render.grade_key() if "{{jury_grade_key}}" in body else "")
+            .replace("{{skills_parts}}", skills_render.parts() if "{{skills_parts}}" in body else "")
+            .replace("{{skills_totals}}", skills_render.totals() if "{{skills_totals}}" in body else "")
+            .replace("{{skills_data}}", skills_render.data_script() if "{{skills_data}}" in body else "")
         )
         body = re.sub(r"\{\{video:([\w-]{11})\}\}", lambda m: video_figure(m.group(1)), body)
         body = re.sub(r"\{\{img:([\w-]+)(?:\|(\w+))?\}\}",

@@ -1,0 +1,83 @@
+<!--
+title: Skills Assessment Test Sheet
+description: The digital grading sheet for the Angelo State University percussion Skills Assessment Test: major and harmonic minor keys, rudiments, and sight-reading.
+index: no
+-->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Skills Assessment Test Sheet</h1>
+        <p class="page-intro">For the faculty panel at the Angelo State University percussion Skills Assessment Test. Record the keys and rudiments drawn, mark each line Pass or Fail, and submit the sheet.</p>
+        {{keys}}
+      </div>
+    </header>
+
+    <section class="band band-tight band-white jury skills" id="skills">
+      <div class="wrap">
+        <noscript><p class="jury-plain">The skills test sheet needs JavaScript to work out the results, save a PDF, and submit.</p></noscript>
+
+        <section class="jury-card jury-connect" id="jury-connect" aria-label="Juror sign-in" hidden>
+          <label class="jury-fld"><span>Juror code</span><input id="jc-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button type="button" class="btn btn-dark" id="jc-go">Connect</button>
+          <p class="jury-connect-msg" id="jc-msg" role="status">Enter the juror code from Dr. Shuey once. It stays on this device, and it is the same code as the jury sheet.</p>
+        </section>
+        <p class="jury-plain" id="jury-offline" hidden>Submitting to the skills test records is not switched on yet. You can still fill out a sheet and save it as a PDF.</p>
+
+        <section class="jury-card jury-ids" aria-label="Sheet details">
+          <label class="jury-fld"><span>Student</span><input id="f-student" type="text" autocomplete="off" list="jury-roster"></label>
+          <label class="jury-fld"><span>Faculty member</span><input id="f-juror" type="text" autocomplete="off"></label>
+          <label class="jury-fld"><span>Date</span><input id="f-date" type="date"></label>
+          <label class="jury-fld"><span>Semester</span><input id="f-term" type="text" autocomplete="off"></label>
+          <datalist id="jury-roster"></datalist>
+        </section>
+
+        <section class="jury-card" aria-label="How to mark the sheet">
+          <p class="sk-how">The student prepares everything and the panel selects. One juror draws the keys and rudiments and calls them out; the other jurors choose the same ones from the lists, in the same order, so every sheet lines up. Tap <b>Pass</b> or <b>Fail</b> on each line, and tap it again to clear it. On a keyboard, tab to a line’s Pass and Fail buttons and press <kbd>P</kbd> or <kbd>F</kbd>.</p>
+        </section>
+
+        <section class="jury-areas" aria-label="The three parts of the test">
+{{skills_parts}}
+        </section>
+
+        <section class="jury-card jury-sum" aria-labelledby="sk-total-h">
+          <h2 id="sk-total-h">Total</h2>
+          <p class="jury-hint">The test is passed when all three parts pass. It is required before the Junior Recital (MUAP 3199) or Senior Recital (MUAP 4199).</p>
+          <div class="sk-tots">
+{{skills_totals}}
+          </div>
+          <div class="jury-overall"><span class="jury-ol">Test result</span><output id="res-all"></output></div>
+        </section>
+
+        <section class="jury-card" aria-label="General comments">
+          <label class="jury-fld"><span>General comments</span><textarea id="f-general" rows="4"></textarea></label>
+        </section>
+      </div>
+
+      <div class="jury-actions" role="region" aria-label="Save or submit this sheet">
+        <div class="wrap">
+          <p class="jury-tally" id="tally" aria-live="polite"></p>
+          <div class="jury-btns">
+            <button type="button" class="btn btn-outline-dark" id="btn-new">Start new student</button>
+            <button type="button" class="btn btn-outline-dark" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn btn-outline-dark" id="btn-save">Save PDF</button>
+            <button type="button" class="btn btn-dark" id="btn-submit" hidden>Submit sheet</button>
+          </div>
+          <p class="jury-msg" id="msg" role="status"></p>
+          <div class="jury-confirm" id="confirm" hidden>
+            <span>Clear this sheet for the next student? Faculty member, date and semester stay filled in.</span>
+            <button type="button" class="btn btn-dark" id="btn-clear-yes">Clear sheet</button>
+            <button type="button" class="btn btn-outline-dark" id="btn-clear-no">Keep working</button>
+          </div>
+          <div class="jury-confirm" id="gapconfirm" hidden>
+            <span id="gaptext"></span>
+            <button type="button" class="btn btn-dark" id="btn-gap-yes">Submit anyway</button>
+            <button type="button" class="btn btn-outline-dark" id="btn-gap-no">Go back</button>
+          </div>
+          <div class="jury-copybox" id="copybox" hidden><label class="jury-fld"><span>Copying was blocked here. Select this text and copy it.</span><textarea id="copytext" readonly></textarea></label></div>
+        </div>
+      </div>
+      <p class="jury-private" id="jury-private">Nothing typed here leaves this device until you submit. The draft stays in this browser until you start a new student.</p>
+    </section>
+
+    {{skills_data}}
+    <script src="assets/jury-config.js"></script>
+    <script src="assets/skills.js" defer></script>
