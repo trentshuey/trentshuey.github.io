@@ -430,7 +430,7 @@
   // ---------- jury records (Google Drive) ----------
   function call(body) {
     var ctl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 75000) : null;   // a submit also rebuilds the student's PDF, so allow it time
     return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
       .then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
